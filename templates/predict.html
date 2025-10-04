@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>🏠 House Price Predictor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { 
+      background: url('https://static.vecteezy.com/system/resources/thumbnails/035/090/668/small_2x/ai-generated-colorful-fireworks-with-bokeh-lights-background-with-copy-space-for-celebration-and-anniversary-concept-generative-ai-photo.jpg') no-repeat center center fixed; 
+      background-size: cover; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    }
+
+    .form-container { 
+      background-color: rgba(255, 255, 255, 0.95); 
+      padding: 40px; 
+      border-radius: 15px; 
+      max-width: 600px; 
+      margin: 50px auto; 
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3); 
+    }
+
+    h2 { 
+      text-align: center; 
+      margin-bottom: 30px; 
+      font-weight: 700;
+    }
+
+    .btn-predict, .btn-home {
+      width: 100%; 
+      font-weight: bold;
+      padding: 12px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+
+    .btn-predict {
+      background: linear-gradient(to right, #f59d00, #fbb034);
+      border: none;
+      color: #fff;
+    }
+    .btn-predict:hover {
+      background: linear-gradient(to right, #fbb034, #f59d00);
+    }
+
+    .btn-home {
+      background: linear-gradient(to right, #495057, #6c757d);
+      border: none;
+      color: #fff;
+    }
+    .btn-home:hover {
+      background: linear-gradient(to right, #6c757d, #495057);
+    }
+
+    .result { 
+      margin-top: 20px; 
+      font-size: 1.5rem; 
+      font-weight: bold; 
+      text-align: center; 
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>🏡 Predict House Price</h2>
+    <form method="POST" action="/predict">
+      <!-- City -->
+      <div class="mb-3">
+        <label for="city" class="form-label">City</label>
+        <select class="form-select" id="city" name="city" required>
+          <option value="">Select City</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Bangalore">Bangalore</option>
+          <option value="Hyderabad">Hyderabad</option>
+          <option value="Delhi">Delhi</option>
+          <option value="Kolkata">Kolkata</option>
+        </select>
+      </div>
+
+      <!-- BHK -->
+      <div class="mb-3">
+        <label for="bhk" class="form-label">BHK</label>
+        <select class="form-select" id="bhk" name="bhk" required>
+          <option value="">Select BHK</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+
+      <!-- Size -->
+      <div class="mb-3">
+        <label for="size_in_sqft" class="form-label">Size (sq ft)</label>
+        <input type="number" class="form-control" id="size_in_sqft" name="size_in_sqft" placeholder="Enter size in sq ft" required min="100">
+      </div>
+
+      <!-- Optional Fields -->
+      <div class="mb-3">
+        <label for="bathrooms" class="form-label">Bathrooms</label>
+        <input type="number" class="form-control" id="bathrooms" name="bathrooms" placeholder="Optional, e.g., 2" min="1">
+      </div>
+
+      <div class="mb-3">
+        <label for="balconies" class="form-label">Balconies</label>
+        <input type="number" class="form-control" id="balconies" name="balconies" placeholder="Optional, e.g., 1" min="0">
+      </div>
+
+      <div class="mb-3">
+        <label for="floor_no" class="form-label">Floor Number</label>
+        <input type="number" class="form-control" id="floor_no" name="floor_no" placeholder="Optional, e.g., 5" min="0">
+      </div>
+
+      <div class="mb-3">
+        <label for="total_floors" class="form-label">Total Floors</label>
+        <input type="number" class="form-control" id="total_floors" name="total_floors" placeholder="Optional, e.g., 10" min="1">
+      </div>
+
+      <!-- Buttons -->
+      <button type="submit" class="btn btn-predict">Predict Price</button>
+      <a href="/" class="btn btn-home">← Back to Home</a>
+    </form>
+
+    {% if prediction %}
+      <div class="result mt-4">
+        💰 Predicted Price: ₹{{ prediction }} Lakhs
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

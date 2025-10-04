@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>🏠 House Price Predictor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+    }
+
+    /* Professional Navbar */
+    .navbar {
+      background-color: #1f1f1f;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      padding: 0.8rem 1rem;
+    }
+    .navbar-brand {
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #f8f9fa !important;
+      display: flex;
+      align-items: center;
+    }
+    .navbar-brand img {
+      height: 35px;
+      margin-right: 10px;
+    }
+    .navbar-nav .nav-link {
+      color: #f8f9fa !important;
+      font-weight: 500;
+      margin-left: 15px;
+      transition: color 0.3s;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #fbb034 !important;
+    }
+    .navbar-toggler {
+      border-color: #f8f9fa;
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28248,248,248, 1%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+
+    /* Carousel */
+    .carousel-item img { 
+      height: 500px; 
+      object-fit: cover; 
+    }
+
+    /* Hero overlay BELOW slider */
+    .hero-overlay {
+      position: relative;
+      color: #212529;
+      text-align: center;
+      width: 90%;
+      max-width: 900px;
+      margin: 30px auto;
+      background-color: rgb(229, 229, 229);
+      padding: 30px 20px;
+      border-radius: 12px;
+
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .hero-overlay.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero-overlay h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .hero-overlay p {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      margin-bottom: 20px;
+    }
+    .btn-hero {
+      font-size: 1.3rem; 
+      padding: 12px 30px; 
+      border-radius: 50px;
+      font-weight: bold;
+      background: linear-gradient(to right, #f59d00, #fbb034);
+      border: none;
+      color: #fff;
+    }
+    .btn-hero:hover {
+      background: linear-gradient(to right, #fbb034, #f59d00);
+    }
+
+    /* Features Section */
+    section.container h2 {
+      font-weight: 700;
+      margin-bottom: 30px;
+      color: #212529;
+    }
+    section.container p {
+      color: #495057;
+    }
+    .feature-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-box:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    }
+
+    footer { 
+      text-align: center; 
+      padding: 20px; 
+      background-color: #212529; 
+      color: #ccc; 
+      font-size: 0.9rem; 
+    }
+
+    @media (max-width: 768px) {
+      .hero-overlay {
+        width: 95%;
+        padding: 20px 15px;
+      }
+      .hero-overlay h1 {
+        font-size: clamp(1.5rem, 5vw, 2.5rem);
+      }
+      .hero-overlay p {
+        font-size: clamp(0.9rem, 3vw, 1.1rem);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        🏠 HousePrice
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/predict">Predict</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#footer">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Carousel -->
+  <div id="houseCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="https://assets.cntraveller.in/photos/65aa6afcc9e5028e28ad0ce9/16:9/w_1024%2Cc_limit/trident%2520nariman%2520point.jpg" class="d-block w-100" alt="House 1">
+      </div>
+      <div class="carousel-item">
+        <img src="https://assets.architecturaldigest.in/photos/60084f101b516d492c3ab3ce/16:9/w_2560%2Cc_limit/Bangalore-interiors-homes-1366x768.jpg" class="d-block w-100" alt="House 2">
+      </div>
+      <div class="carousel-item">
+        <img src="https://assets.architecturaldigest.in/photos/610a92183ac224a1d5c7c74f/16:9/w_1696,h_954,c_limit/The%20Brick%20House_Ext%2001.jpg" class="d-block w-100" alt="House 3">
+      </div>
+      <div class="carousel-item">
+        <img src="https://assets.architecturaldigest.in/photos/60083d1894ca758bb0ad12ad/16:9/w_2560%2Cc_limit/Hyderabad-homes-interior-design-photos-1.jpg" class="d-block w-100" alt="House 4">
+      </div>
+      <div class="carousel-item">
+        <img src="https://assets.architecturaldigest.in/photos/60084032f93542952b6657c5/master/w_1600%2Cc_limit/Hyderabad-home-petnhouse-sustainable-2-1.jpg" class="d-block w-100" alt="House 5">
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#houseCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#houseCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+
+  <!-- Hero Overlay BELOW slider -->
+  <div class="hero-overlay" id="heroOverlay">
+    <h1>🏠 Predict House Prices in India</h1>
+    <p>Fast, accurate, and professional real estate price predictions</p>
+    <a href="/predict" class="btn btn-hero">Predict Price</a>
+  </div>
+
+  <!-- Features Section -->
+  <section class="container text-center my-5" id="features">
+    <h2>Why Use HousePrice Predictor?</h2>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="feature-box">
+          <h4>🏢 Accurate Predictions</h4>
+          <p>Our ML model predicts realistic prices for houses across major Indian cities.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="feature-box">
+          <h4>⚡ Fast & Easy</h4>
+          <p>Enter a few details and get a prediction instantly without any hassle.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="feature-box">
+          <h4>💻 Modern UI</h4>
+          <p>Professional and clean interface for a smooth user experience on any device.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <p>© 2025 HousePrice Predictor. All rights reserved. | Contact: support@housepricepredictor.com</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Fade-in effect for hero overlay
+    window.addEventListener('scroll', function() {
+      const overlay = document.getElementById('heroOverlay');
+      const rect = overlay.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        overlay.classList.add('visible');
+      }
+    });
+
+    const overlay = document.getElementById('heroOverlay');
+    if (overlay.getBoundingClientRect().top < window.innerHeight) {
+      overlay.classList.add('visible');
+    }
+  </script>
+</body>
+</html>
